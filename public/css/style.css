@@ -2105,3 +2105,6 @@ header::after {
 .site-card.mynav-is-pinned{border-color:rgba(59,130,246,.28)!important}
 @media(hover:none){.mynav-card-actions{opacity:1;transform:none}}
 @media(max-width:560px){.mynav-toolbar{padding:13px;gap:10px}.mynav-toolbar-count{margin-left:auto}.mynav-card-actions{top:7px;right:7px}.mynav-card-action{width:28px;height:28px}}
+
+/* Keep action buttons anchored to their own bookmark tile. */
+.site-card { position: relative; }
