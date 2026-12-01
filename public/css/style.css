@@ -2024,3 +2024,58 @@ html:not(.dark) .dropdown-item.active {
     margin-bottom: 0;
   }
 }
+
+
+/* =========================================
+   MyNav visual refinement layer
+   Keeps the upstream SSR and Tailwind architecture intact.
+   ========================================= */
+:root {
+  --mynav-surface: rgba(255, 255, 255, 0.86);
+  --mynav-border: rgba(148, 163, 184, 0.18);
+  --mynav-shadow: 0 12px 34px rgba(15, 23, 42, 0.055);
+  --mynav-radius: 18px;
+}
+html { scroll-behavior: smooth; }
+body { text-rendering: optimizeLegibility; -webkit-font-smoothing: antialiased; }
+button, a, input, select, textarea { -webkit-tap-highlight-color: transparent; }
+:focus-visible {
+  outline: 3px solid rgba(59, 130, 246, .42);
+  outline-offset: 3px;
+}
+.site-card {
+  border-radius: var(--mynav-radius) !important;
+  box-shadow: var(--mynav-shadow);
+  transition: transform .22s ease, box-shadow .22s ease, border-color .22s ease, background-color .22s ease;
+}
+.site-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 18px 42px rgba(15, 23, 42, .12);
+}
+.sidebar {
+  border-right-color: var(--mynav-border) !important;
+}
+header {
+  position: relative;
+  isolation: isolate;
+}
+header::after {
+  content: "";
+  position: absolute;
+  inset: auto 8% 0;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,.24), transparent);
+  pointer-events: none;
+}
+.dark .site-card {
+  box-shadow: 0 12px 32px rgba(0, 0, 0, .18);
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after {
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
