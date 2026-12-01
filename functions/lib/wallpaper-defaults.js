@@ -19,11 +19,12 @@ export function getStyleDefaultWallpaper(cardStyle = 'style1') {
 
 /**
  * 解析最终壁纸 URL。
- * 临时诊断：仅使用用户主动设置的壁纸，不自动加载远程默认壁纸。
+ * 优先使用用户主动设置的壁纸；未设置时使用对应风格的系统默认壁纸。
  * @param {string} customWallpaper
  * @param {string} cardStyle
  * @returns {string}
  */
 export function resolveWallpaperUrl(customWallpaper = '', cardStyle = 'style1') {
-  return String(customWallpaper || '').trim();
+  const custom = String(customWallpaper || '').trim();
+  return custom || getStyleDefaultWallpaper(cardStyle || 'style1');
 }
