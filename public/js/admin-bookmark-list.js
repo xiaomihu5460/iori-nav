@@ -461,9 +461,23 @@
     fetchConfigs();
   }
 
+  function filterByCategory(categoryId, categoryName) {
+    currentCategoryFilter = String(categoryId);
+    currentPage = 1;
+
+    if (categoryFilter) {
+      categoryFilter.value = currentCategoryFilter;
+      const trigger = document.querySelector('#categoryFilterWrapper .custom-dropdown-trigger');
+      if (trigger && categoryName) trigger.textContent = categoryName;
+    }
+
+    fetchConfigs(currentPage, currentSearchKeyword, currentCategoryFilter);
+  }
+
   window.fetchConfigs = fetchConfigs;
   window.AdminBookmarkList = {
     init,
     fetchConfigs,
+    filterByCategory,
   };
 })();
