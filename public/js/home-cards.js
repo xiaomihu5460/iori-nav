@@ -31,6 +31,8 @@
     const cardConfigSets = window.IORI_CARD_CONFIGS || {};
     const cardAnimationTypes = ['slideUp', 'radial', 'fadeIn', 'slideLeft', 'slideRight', 'convergeIn', 'flipIn'];
     const cardAnimationClasses = cardAnimationTypes.map(type => `card-anim-${type}`);
+    // 限制入场动画数量，避免大量书签同时触发动画、定时器和 GPU 合成。
+    const MAX_ANIMATED_CARDS = 24;
     const reducedMotionQuery = window.matchMedia?.('(prefers-reduced-motion: reduce)');
     const mobileCardQuery = window.matchMedia?.('(max-width: 767px)');
     let activeCardDevice = '';
@@ -82,6 +84,18 @@
 
     function prefersReducedCardMotion() {
       return reducedMotionQuery?.matches === true;
+    }
+
+    function shouldAnimateCard(index) {
+      return index < MAX_ANIMATED_CARDS && !prefersReducedCardMotion();
+    }
+
+    function skipCardAnimation(card) {
+      card.classList.remove('card-anim-enter', 'card-anim-cleanup', 'card-anim-flip-settle', 'card-anim-flip-settle-fade');
+      cardAnimationClasses.forEach(className => card.classList.remove(className));
+      card.style.removeProperty('--card-anim-x');
+      card.style.removeProperty('--card-anim-y');
+      card.style.removeProperty('animation-delay');
     }
 
     function resolveCardAnimationName() {
@@ -242,7 +256,13 @@
 
     function animateCardBatch(cards) {
       const animationType = resolveCardAnimationName();
-      cards.forEach((card, index) => prepareCardAnimation(card, index, animationType));
+      cards.forEach((card, index) => {
+        if (shouldAnimateCard(index)) {
+          prepareCardAnimation(card, index, animationType);
+        } else {
+          skipCardAnimation(card);
+        }
+      });
     }
 
     function renderSites(sites) {
@@ -287,9 +307,12 @@
                 </span>`;
 
         const card = document.createElement('div');
-        card.className = `${cardConfig.baseCardClass} ${cardConfig.frostedClass} ${cardConfig.cardStyleClass} card-anim-enter`;
-        prepareCardAnimation(card, index, animationType);
-        bindCardAnimationCleanup(card);
+        card.className = `${cardConfig.baseCardClass} ${cardConfig.frostedClass} ${cardConfig.cardStyleClass}`;
+        if (shouldAnimateCard(index)) {
+          card.classList.add('card-anim-enter');
+          prepareCardAnimation(card, index, animationType);
+          bindCardAnimationCleanup(card);
+        }
 
         card.setAttribute('data-id', site.id);
 
@@ -317,8 +340,10 @@
 
     function init() {
       animateCardBatch(initialCards);
-      initialCards.forEach((card) => {
-        bindCardAnimationCleanup(card);
+      initialCards.forEach((card, index) => {
+        if (shouldAnimateCard(index)) {
+          bindCardAnimationCleanup(card);
+        }
       });
 
       mobileCardQuery?.addEventListener('change', () => {
