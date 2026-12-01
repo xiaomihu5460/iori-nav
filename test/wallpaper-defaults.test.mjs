@@ -18,9 +18,10 @@ test('style default wallpapers are distinct per card style', () => {
   assert.notEqual(STYLE_DEFAULT_WALLPAPERS.style1, STYLE_DEFAULT_WALLPAPERS.style3);
 });
 
-test('resolveWallpaperUrl only returns an explicitly configured custom wallpaper during diagnosis', () => {
+test('resolveWallpaperUrl prefers custom wallpaper and falls back to the selected style default', () => {
   assert.equal(resolveWallpaperUrl('https://example.com/a.jpg', 'style3'), 'https://example.com/a.jpg');
-  assert.equal(resolveWallpaperUrl('', 'style2'), '');
+  assert.equal(resolveWallpaperUrl('', 'style2'), STYLE_DEFAULT_WALLPAPERS.style2);
+  assert.equal(resolveWallpaperUrl('', 'style3'), STYLE_DEFAULT_WALLPAPERS.style3);
   assert.equal(getStyleDefaultWallpaper('style3'), STYLE_DEFAULT_WALLPAPERS.style3);
 });
 
