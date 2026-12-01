@@ -26,8 +26,12 @@
 
     const favorites = readSet(STORAGE_KEYS.favorites);
     const pinned = readSet(STORAGE_KEYS.pinned);
-    let activeFilter = ['all', 'favorites', 'pinned'].includes(localStorage.getItem(STORAGE_KEYS.filter))
-      ? localStorage.getItem(STORAGE_KEYS.filter) : 'all';
+    function readPreference(key, fallback) {
+      try { return localStorage.getItem(key) || fallback; } catch (_) { return fallback; }
+    }
+
+    let activeFilter = ['all', 'favorites', 'pinned'].includes(readPreference(STORAGE_KEYS.filter, 'all'))
+      ? readPreference(STORAGE_KEYS.filter, 'all') : 'all';
 
     const toolbar = document.createElement('nav');
     toolbar.className = 'mynav-toolbar';
@@ -42,9 +46,7 @@
       '<span class="mynav-toolbar-count" aria-live="polite"></span>'
     ].join('');
 
-    const section = grid.closest('section');
-    if (section) section.insertBefore(toolbar, section.firstChild);
-    else grid.parentElement.insertBefore(toolbar, grid);
+    if (grid.parentElement) grid.parentElement.insertBefore(toolbar, grid);
 
     function ensureCardActions(card) {
       const id = String(card.getAttribute('data-id') || '');
@@ -53,7 +55,7 @@
       actions.className = 'mynav-card-actions';
       actions.innerHTML =
         '<button type="button" class="mynav-card-action mynav-favorite-action" data-action="favorite" aria-label="收藏网站" title="收藏网站"><span aria-hidden="true">☆</span></button>' +
-        '<button type="button" class="mynav-card-action mynav-pin-action" data-action="pin" aria-label="置顶网站" title="置顶网站"><span aria-hidden="true">⌖</span></button>';
+        '<button type="button" class="mynav-card-action mynav-pin-action" data-action="pin" aria-label="置顶网站" title="置顶网站"><span aria-hidden="true">＋</span></button>';
       card.appendChild(actions);
     }
 
@@ -99,8 +101,8 @@
       const visible = cards.filter(card => !card.classList.contains('mynav-filter-hidden'));
       const count = toolbar.querySelector('.mynav-toolbar-count');
       if (count) count.textContent = activeFilter === 'favorites'
-        ? favorites.size + ' 个收藏'
-        : activeFilter === 'pinned' ? pinned.size + ' 个置顶' : cards.length + ' 个网站';
+        ? visible.length + ' 个收藏'
+        : activeFilter === 'pinned' ? visible.length + ' 个置顶' : cards.length + ' 个网站';
       toolbar.classList.toggle('mynav-toolbar-empty', visible.length === 0 && cards.length > 0);
     }
 
@@ -129,7 +131,7 @@
     });
 
     const observer = new MutationObserver(() => refresh());
-    observer.observe(grid, { childList: true });
+    observer.observe(grid, { childList: true, subtree: true });
     refresh();
     window.addEventListener('storage', event => {
       if (event.key === STORAGE_KEYS.favorites || event.key === STORAGE_KEYS.pinned) {
