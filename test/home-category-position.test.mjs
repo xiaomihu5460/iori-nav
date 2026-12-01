@@ -117,7 +117,7 @@ test('home page does not render the retired GitHub shortcut icon', async () => {
   assert.equal(html.includes('hideGithubSwitch'), false);
 });
 
-test('home skips remote default wallpaper during performance diagnosis', async () => {
+test('home renders the style-specific default wallpaper unless a custom wallpaper is configured', async () => {
   const style1Html = await renderHome([
     { key: 'layout_card_style', value: 'style1' },
   ]);
@@ -132,9 +132,9 @@ test('home skips remote default wallpaper during performance diagnosis', async (
     { key: 'layout_custom_wallpaper', value: 'https://example.com/custom-bg.jpg' },
   ]);
 
-  assert.equal(style1Html.includes('dc6e559cacb14f9c83b46d5a7f189bab_1920.jpg'), false);
-  assert.equal(style2Html.includes('1f4688b7a0d64bda9c508f9498b04f49_1920.jpg'), false);
-  assert.equal(style3Html.includes('main.ssss.nyc.mn/background.webp'), false);
+  assert.match(style1Html, /src="https:\/\/img\.peapix\.com\/dc6e559cacb14f9c83b46d5a7f189bab_1920\.jpg"/);
+  assert.match(style2Html, /src="https:\/\/img\.peapix\.com\/1f4688b7a0d64bda9c508f9498b04f49_1920\.jpg"/);
+  assert.match(style3Html, /src="https:\/\/main\.ssss\.nyc\.mn\/background\.webp"/);
   assert.doesNotMatch(style3Html, /custom-wallpaper/);
   assert.match(customHtml, /src="https:\/\/example\.com\/custom-bg\.jpg"/);
   assert.doesNotMatch(customHtml, /main\.ssss\.nyc\.mn\/background\.webp/);
