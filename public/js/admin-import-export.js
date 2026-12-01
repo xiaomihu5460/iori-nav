@@ -320,21 +320,44 @@ function parseChromeBookmarks(html) {
   }
 
   function traverse(node, parentId) {
-    for (let i = 0; i < node.childNodes.length; i++) {
-        const child = node.childNodes[i];
+    const children = Array.from(node.childNodes || []);
+
+    for (let i = 0; i < children.length; i++) {
+        const child = children[i];
         if (child.tagName === 'DT') {
             const h3 = child.querySelector(':scope > h3');
             const a = child.querySelector(':scope > a');
-            const dl = child.querySelector(':scope > dl');
+
             if (h3) {
                 const folderName = h3.textContent.trim();
                 let currentFolderId = parentId;
                 if (parentId === 0 && ['书签栏', 'Bookmarks Bar', '收藏夹', '其他书签', 'Other Bookmarks'].includes(folderName)) {
-                     currentFolderId = 0;
+                    currentFolderId = 0;
                 } else {
-                     currentFolderId = getOrCreateCategory(folderName, parentId);
+                    currentFolderId = getOrCreateCategory(folderName, parentId);
                 }
-                if (dl) traverse(dl, currentFolderId);
+
+                // Chrome 导出的 HTML 中，文件夹标题 DT 与内容 DL 通常是同级节点，
+                // 而不是 DT 内部的子节点。兼容两种结构，并跳过已处理的同级 DL，
+                // 避免把文件夹内容错误地归到上一级分类。
+                let folderDl = child.querySelector(':scope > dl');
+                let folderDlIndex = -1;
+                if (!folderDl) {
+                    for (let j = i + 1; j < children.length; j++) {
+                        const sibling = children[j];
+                        if (sibling.tagName === 'DT') break;
+                        if (sibling.tagName === 'DL') {
+                            folderDl = sibling;
+                            folderDlIndex = j;
+                            break;
+                        }
+                    }
+                }
+
+                if (folderDl) {
+                    traverse(folderDl, currentFolderId);
+                    if (folderDlIndex >= 0) i = folderDlIndex;
+                }
             } else if (a) {
                 const url = a.getAttribute('href');
                 if (url) {
