@@ -319,61 +319,73 @@ function parseChromeBookmarks(html) {
     return newId;
   }
 
+  // Chrome 导出文件可能通过 <DL><p> 包裹 <DT>/<DL>。
+  // 先展开这些纯结构包装节点，避免只遍历直接子节点时漏掉文件夹。
+  function getStructuralChildren(node) {
+    const result = [];
+    Array.from(node.childNodes || []).forEach(child => {
+      if (child.nodeType === 1 && child.tagName === 'P') {
+        result.push(...getStructuralChildren(child));
+      } else if (child.nodeType === 1) {
+        result.push(child);
+      }
+    });
+    return result;
+  }
+
   function traverse(node, parentId) {
-    const children = Array.from(node.childNodes || []);
+    const children = getStructuralChildren(node);
 
     for (let i = 0; i < children.length; i++) {
-        const child = children[i];
-        if (child.tagName === 'DT') {
-            const h3 = child.querySelector(':scope > h3');
-            const a = child.querySelector(':scope > a');
+      const child = children[i];
+      if (child.tagName === 'DT') {
+        const h3 = child.querySelector('h3');
+        const a = child.querySelector('a');
 
-            if (h3) {
-                const folderName = h3.textContent.trim();
-                let currentFolderId = parentId;
-                if (parentId === 0 && ['书签栏', 'Bookmarks Bar', '收藏夹', '其他书签', 'Other Bookmarks'].includes(folderName)) {
-                    currentFolderId = 0;
-                } else {
-                    currentFolderId = getOrCreateCategory(folderName, parentId);
-                }
+        if (h3) {
+          const folderName = h3.textContent.trim();
+          let currentFolderId = parentId;
+          if (parentId === 0 && ['书签栏', 'Bookmarks Bar', '收藏夹', '其他书签', 'Other Bookmarks'].includes(folderName)) {
+            currentFolderId = 0;
+          } else {
+            currentFolderId = getOrCreateCategory(folderName, parentId);
+          }
 
-                // Chrome 导出的 HTML 中，文件夹标题 DT 与内容 DL 通常是同级节点，
-                // 而不是 DT 内部的子节点。兼容两种结构，并跳过已处理的同级 DL，
-                // 避免把文件夹内容错误地归到上一级分类。
-                let folderDl = child.querySelector(':scope > dl');
-                let folderDlIndex = -1;
-                if (!folderDl) {
-                    for (let j = i + 1; j < children.length; j++) {
-                        const sibling = children[j];
-                        if (sibling.tagName === 'DT') break;
-                        if (sibling.tagName === 'DL') {
-                            folderDl = sibling;
-                            folderDlIndex = j;
-                            break;
-                        }
-                    }
-                }
-
-                if (folderDl) {
-                    traverse(folderDl, currentFolderId);
-                    if (folderDlIndex >= 0) i = folderDlIndex;
-                }
-            } else if (a) {
-                const url = a.getAttribute('href');
-                if (url) {
-                    sites.push({
-                        name: a.textContent.trim() || '未命名',
-                        url: url,
-                        logo: a.getAttribute('icon') || '',
-                        desc: '',
-                        catelog_id: parentId,
-                        sort_order: 9999
-                    });
-                }
+          // 文件夹内容列表既可能嵌套在 DT 内，也可能是 DT 后面的同级 DL。
+          let folderDl = child.querySelector('dl');
+          let folderDlIndex = -1;
+          if (!folderDl) {
+            for (let j = i + 1; j < children.length; j++) {
+              const sibling = children[j];
+              if (sibling.tagName === 'DT') break;
+              if (sibling.tagName === 'DL') {
+                folderDl = sibling;
+                folderDlIndex = j;
+                break;
+              }
             }
-        } else if (child.tagName === 'DL') {
-            traverse(child, parentId);
+          }
+
+          if (folderDl) {
+            traverse(folderDl, currentFolderId);
+            if (folderDlIndex >= 0) i = folderDlIndex;
+          }
+        } else if (a) {
+          const url = a.getAttribute('href');
+          if (url) {
+            sites.push({
+              name: a.textContent.trim() || '未命名',
+              url: url,
+              logo: a.getAttribute('icon') || '',
+              desc: '',
+              catelog_id: parentId,
+              sort_order: 9999
+            });
+          }
         }
+      } else if (child.tagName === 'DL') {
+        traverse(child, parentId);
+      }
     }
   }
 
