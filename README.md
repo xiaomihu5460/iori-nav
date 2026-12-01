@@ -379,7 +379,7 @@ npx wrangler d1 execute book --local --file=schema.sql
 
 - 现代简约的导航首页与统一视觉规范
 - 保留 AI 网站描述、Chrome 书签 HTML 导入、壁纸和主题能力
-- 增强网站收藏与置顶体验（后续版本）
+- 网站收藏、置顶和筛选（浏览器本地保存，不改变服务器数据）
 - 保持 Chrome / Edge 桌面浏览器兼容
 - 面向 Cloudflare Pages 的低维护部署方式
 
