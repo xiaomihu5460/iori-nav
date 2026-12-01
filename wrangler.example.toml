@@ -9,7 +9,7 @@
 #  Production bindings and secrets should be configured in Cloudflare.
 # =================================================================
 
-name = "iori-nav"
+name = "mynav"
 compatibility_date = "2025-09-06"
 pages_build_output_dir = "public"
 
@@ -27,8 +27,8 @@ id = "PASTE_YOUR_KV_NAMESPACE_ID_HERE"
 
 [vars]
 ENABLE_PUBLIC_SUBMISSION = false
-SITE_NAME = "灰色轨迹"
-SITE_DESCRIPTION = "一个优雅、快速、易于部署的书签（网址）收藏与分享平台，完全基于 Cloudflare 全家桶构建"
+SITE_NAME = "MyNav"
+SITE_DESCRIPTION = "简洁、快速、可自定义的网址导航"
 FOOTER_TEXT = "曾梦想仗剑走天涯"
 ICON_API = "https://faviconsnap.com/api/favicon?url="
 AI_REQUEST_DELAY = "1500"
