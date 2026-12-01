@@ -14,9 +14,9 @@
     return STYLE_DEFAULT_WALLPAPERS[cardStyle] || STYLE_DEFAULT_WALLPAPERS.style1;
   }
 
+  // 临时诊断：未设置自定义壁纸时，不自动加载远程默认壁纸。
   function resolveWallpaperUrl(customWallpaper, cardStyle) {
-    const custom = String(customWallpaper || '').trim();
-    return custom || getStyleDefaultWallpaper(cardStyle || 'style1');
+    return String(customWallpaper || '').trim();
   }
 
   global.IoriWallpaperDefaults = {
