@@ -140,9 +140,14 @@
         }
       };
 
+      // Keep the debounce timer local to this controller; do not share a global timer.
+      let resizeTimer = null;
       const scheduleOverflowCheck = () => {
-        clearTimeout(window.resizeTimer);
-        window.resizeTimer = setTimeout(checkOverflow, 50);
+        if (resizeTimer !== null) window.clearTimeout(resizeTimer);
+        resizeTimer = window.setTimeout(() => {
+          resizeTimer = null;
+          checkOverflow();
+        }, 50);
       };
 
       // 首屏多次测量：覆盖字体加载与异步布局
@@ -156,10 +161,21 @@
       }
 
       window.addEventListener('resize', scheduleOverflowCheck);
-      if (typeof ResizeObserver !== 'undefined') {
-        const ro = new ResizeObserver(scheduleOverflowCheck);
-        ro.observe(navContainer);
-        if (navContainer.parentElement) ro.observe(navContainer.parentElement);
+      if (typeof ResizeObserver !== 'undefined' && navContainer.parentElement) {
+        // Observe only the outer container. Observing navContainer itself can
+        // feed back on its own child-reordering performed by checkOverflow().
+        // Ignore sub-pixel/no-op notifications so layout writes cannot retrigger
+        // the same overflow calculation indefinitely.
+        let lastObservedWidth = navContainer.parentElement.getBoundingClientRect().width;
+        const ro = new ResizeObserver((entries) => {
+          const entry = entries.find(item => item.target === navContainer.parentElement);
+          if (!entry) return;
+          const nextWidth = entry.contentRect.width;
+          if (Math.abs(nextWidth - lastObservedWidth) < 1) return;
+          lastObservedWidth = nextWidth;
+          scheduleOverflowCheck();
+        });
+        ro.observe(navContainer.parentElement);
       }
 
       moreBtn.addEventListener('click', (e) => {
