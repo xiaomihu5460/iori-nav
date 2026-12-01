@@ -193,6 +193,15 @@ function renderCategoryCards(categories) {
         card.dataset.id = item.id;
         card.dataset.sort = item.sort_order;
 
+        card.title = '点击查看该分类下的书签';
+        card.classList.remove('cursor-move');
+        card.classList.add('cursor-pointer');
+        card.addEventListener('click', (event) => {
+            if (event.target.closest('button')) return;
+            document.querySelector('.tab-button[data-tab="config"]')?.click();
+            window.AdminBookmarkList?.filterByCategory?.(item.id, item.catelog);
+        });
+
         card.innerHTML = `
             <div class="absolute top-2 right-2 flex space-x-1 opacity-0 group-hover:opacity-100 transition-opacity z-20">
                 <button class="category-edit-btn p-1.5 bg-blue-100 text-blue-600 rounded-full hover:bg-blue-200 transition-colors" title="编辑" data-category-id="${item.id}">
