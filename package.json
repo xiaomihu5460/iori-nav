@@ -1,7 +1,7 @@
 {
-  "name": "iori-nav",
+  "name": "mynav",
   "private": true,
-  "description": "书签导航站点 - 基于 Cloudflare 全家桶",
+  "description": "MyNav - 现代简约网址导航，基于 Cloudflare Pages",
   "scripts": {
     "prepare": "husky",
     "predev": "node scripts/update-versions.js",
