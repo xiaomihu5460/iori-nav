@@ -34,7 +34,7 @@ const HTML_FILES = {
     { file: 'public/js/home-search.js', pattern: /\/js\/home-search\.js\?v=[a-zA-Z0-9]+/ },
     { file: 'public/js/home-category-nav.js', pattern: /\/js\/home-category-nav\.js\?v=[a-zA-Z0-9]+/ },
     { file: 'public/js/main.js', pattern: /\/js\/main\.js\?v=[a-zA-Z0-9]+/ },
-    { file: 'public/js/mynav-enhancements.js', pattern: /\\/js\\/mynav-enhancements\\.js\\?v=[a-zA-Z0-9]+/ },
+    { file: 'public/js/mynav-enhancements.js', pattern: /\/js\/mynav-enhancements\.js\?v=[a-zA-Z0-9]+/ },
     { file: 'public/favicon.svg', pattern: /\/favicon\.svg\?v=[a-zA-Z0-9]+/ },
   ],
   'public/admin/index.html': [
