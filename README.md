@@ -367,3 +367,20 @@ npx wrangler d1 execute book --local --file=schema.sql
 ## ⭐ Star 趋势
 
 [![Star History Chart](https://star-history.dera.page/svg?repos=jy02739244/iori-nav)](https://star-history.dera.page/#jy02739244/iori-nav)
+
+
+---
+
+## MyNav Edition
+
+本仓库是基于上游 [iori-nav](https://github.com/jy02739244/iori-nav) 的个人二次开发分支，项目品牌为 **MyNav**。保留原项目 Cloudflare Pages Functions、D1、KV、原生 JavaScript 与 TailwindCSS 架构，避免迁移框架带来的部署和数据兼容风险。
+
+### MyNav 开发目标
+
+- 现代简约的导航首页与统一视觉规范
+- 保留 AI 网站描述、Chrome 书签 HTML 导入、壁纸和主题能力
+- 增强网站收藏与置顶体验（后续版本）
+- 保持 Chrome / Edge 桌面浏览器兼容
+- 面向 Cloudflare Pages 的低维护部署方式
+
+> 当前分支为开发分支。未完成的功能不会标记为已交付；数据库结构变更会配套迁移与测试。
