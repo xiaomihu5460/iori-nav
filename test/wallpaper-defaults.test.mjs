@@ -18,9 +18,9 @@ test('style default wallpapers are distinct per card style', () => {
   assert.notEqual(STYLE_DEFAULT_WALLPAPERS.style1, STYLE_DEFAULT_WALLPAPERS.style3);
 });
 
-test('resolveWallpaperUrl prefers custom wallpaper over style default', () => {
+test('resolveWallpaperUrl only returns an explicitly configured custom wallpaper during diagnosis', () => {
   assert.equal(resolveWallpaperUrl('https://example.com/a.jpg', 'style3'), 'https://example.com/a.jpg');
-  assert.equal(resolveWallpaperUrl('', 'style2'), STYLE_DEFAULT_WALLPAPERS.style2);
+  assert.equal(resolveWallpaperUrl('', 'style2'), '');
   assert.equal(getStyleDefaultWallpaper('style3'), STYLE_DEFAULT_WALLPAPERS.style3);
 });
 
@@ -37,6 +37,6 @@ test('frontend wallpaper-defaults.js stays in sync with server source', () => {
   assert.equal(frontend.STYLE_DEFAULT_WALLPAPERS.style1, STYLE_DEFAULT_WALLPAPERS.style1);
   assert.equal(frontend.STYLE_DEFAULT_WALLPAPERS.style2, STYLE_DEFAULT_WALLPAPERS.style2);
   assert.equal(frontend.STYLE_DEFAULT_WALLPAPERS.style3, STYLE_DEFAULT_WALLPAPERS.style3);
-  assert.equal(frontend.resolveWallpaperUrl('', 'style1'), STYLE_DEFAULT_WALLPAPERS.style1);
+  assert.equal(frontend.resolveWallpaperUrl('', 'style1'), '');
   assert.equal(frontend.resolveWallpaperUrl('https://example.com/x.jpg', 'style3'), 'https://example.com/x.jpg');
 });
