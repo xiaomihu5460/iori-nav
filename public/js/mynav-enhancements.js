@@ -81,14 +81,20 @@
           fav.setAttribute('aria-pressed', String(isFavorite));
           fav.setAttribute('aria-label', isFavorite ? '取消收藏' : '收藏网站');
           fav.title = isFavorite ? '取消收藏' : '收藏网站';
-          fav.firstElementChild.textContent = isFavorite ? '★' : '☆';
+          const favoriteLabel = isFavorite ? '★' : '☆';
+          if (fav.firstElementChild.textContent !== favoriteLabel) {
+            fav.firstElementChild.textContent = favoriteLabel;
+          }
         }
         if (pin) {
           pin.classList.toggle('is-active', isPinned);
           pin.setAttribute('aria-pressed', String(isPinned));
           pin.setAttribute('aria-label', isPinned ? '取消置顶' : '置顶网站');
           pin.title = isPinned ? '取消置顶' : '置顶网站';
-          pin.firstElementChild.textContent = isPinned ? '📌' : '⌖';
+          const pinLabel = isPinned ? '📌' : '⌖';
+          if (pin.firstElementChild.textContent !== pinLabel) {
+            pin.firstElementChild.textContent = pinLabel;
+          }
         }
       });
 
