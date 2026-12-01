@@ -132,9 +132,9 @@ test('home skips remote default wallpaper during performance diagnosis', async (
     { key: 'layout_custom_wallpaper', value: 'https://example.com/custom-bg.jpg' },
   ]);
 
-  assert.doesNotMatch(style1Html, /dc6e559cacb14f9c83b46d5a7f189bab_1920\\.jpg/);
-  assert.doesNotMatch(style2Html, /1f4688b7a0d64bda9c508f9498b04f49_1920\\.jpg/);
-  assert.doesNotMatch(style3Html, /main\\.ssss\\.nyc\\.mn\\/background\\.webp/);
+  assert.equal(style1Html.includes('dc6e559cacb14f9c83b46d5a7f189bab_1920.jpg'), false);
+  assert.equal(style2Html.includes('1f4688b7a0d64bda9c508f9498b04f49_1920.jpg'), false);
+  assert.equal(style3Html.includes('main.ssss.nyc.mn/background.webp'), false);
   assert.doesNotMatch(style3Html, /custom-wallpaper/);
   assert.match(customHtml, /src="https:\/\/example\.com\/custom-bg\.jpg"/);
   assert.doesNotMatch(customHtml, /main\.ssss\.nyc\.mn\/background\.webp/);
