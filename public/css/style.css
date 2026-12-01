@@ -2108,3 +2108,19 @@ header::after {
 
 /* Keep action buttons anchored to their own bookmark tile. */
 .site-card { position: relative; }
+
+/* MyNav rendering performance safeguards (2026-12) */
+/* Avoid forcing every bookmark tile onto its own GPU compositing layer. */
+.site-card {
+  transform: none;
+  backface-visibility: visible;
+}
+
+/* Keep the glass appearance while reducing the cost of blurring behind every tile. */
+.site-card.frosted-glass-effect,
+.site-card.style-3.frosted-glass-effect,
+.site-card.card-anim-flipIn.frosted-glass-effect {
+  backdrop-filter: blur(6px) !important;
+  -webkit-backdrop-filter: blur(6px) !important;
+}
+
