@@ -248,25 +248,17 @@ export async function onRequest(context) {
     : renderEmptyState(categories.length, S.home_hide_admin);
 
   // === 11. 计算 Grid 列数 ===
-  const getMobileGridClass = (cols) => {
-    if (cols === '1') return 'grid-cols-1';
-    if (cols === '3') return 'grid-cols-3';
-    return 'grid-cols-2';
-  };
   const getDesktopGridClass = (cols) => {
-    if (cols === '5') return 'md:grid-cols-3 lg:grid-cols-5';
-    if (cols === '6') return 'md:grid-cols-3 lg:grid-cols-5 min-[1200px]:grid-cols-6';
-    if (cols === '7') return 'desktop-grid-7';
-    if (cols === '10') return 'desktop-grid-10';
-    return 'md:grid-cols-3 lg:grid-cols-4';
+    if (['4', '5', '6', '7', '10'].includes(String(cols))) return `desktop-grid-${cols}`;
+    return 'desktop-grid-4';
   };
-  const getCardStyleGridClass = (style, prefix) => {
-    if (style === 'style3') return `${prefix}-card-style3`;
-    return style === 'style2' ? `${prefix}-card-style2` : `${prefix}-card-style1`;
+  const getCardStyleGridClass = (style) => {
+    if (style === 'style3') return 'desktop-card-style3';
+    return style === 'style2' ? 'desktop-card-style2' : 'desktop-card-style1';
   };
-  const mobileCardStyleClass = getCardStyleGridClass(S.mobile_layout_card_style, 'mobile');
-  const desktopCardStyleClass = getCardStyleGridClass(S.layout_card_style, 'desktop');
-  let gridClass = `grid ${getMobileGridClass(S.mobile_layout_grid_cols)} ${getDesktopGridClass(S.layout_grid_cols)} ${mobileCardStyleClass} ${desktopCardStyleClass} gap-3 sm:gap-6 justify-items-center`;
+  const desktopCardStyleClass = getCardStyleGridClass(S.layout_card_style);
+  // 首页采用纯桌面列数设置，不再读取移动端列数或移动端卡片样式。
+  let gridClass = `grid ${getDesktopGridClass(S.layout_grid_cols)} ${desktopCardStyleClass} gap-3 justify-items-center`;
 
   // === 12. 计算文本和统计信息 ===
   const headingPlainText = currentCatalogName ? `${currentCatalogName} · ${sites.length} 个书签` : `全部收藏 · ${sites.length} 个书签`;
