@@ -231,11 +231,6 @@
       targetSettings.mobile_layout_grid_cols = '3';
     }
 
-    // 将原来的 7 列桌面布局平滑升级为 10 列布局。
-    if (targetSettings.layout_grid_cols === '7') {
-      targetSettings.layout_grid_cols = '10';
-    }
-
     return targetSettings;
   }
 
