@@ -17,7 +17,7 @@
   <meta name="twitter:description" content="{{SITE_DESCRIPTION}}">
   <meta name="twitter:image" content="{{OG_IMAGE_URL}}">
   <link rel="icon" href="/favicon.svg?v=148aafdf" type="image/svg+xml">
-  <link rel="stylesheet" href="/css/style.css?v=mynav2">
+  <link rel="stylesheet" href="/css/style.css?v=mynav3">
   <script>
     // Init Theme ASAP to prevent FOUC
     if (localStorage.getItem('theme') === 'dark') {
@@ -113,7 +113,7 @@
   
   <!-- 主内容区 -->
   <main class="main-content {{MAIN_CLASS}} min-h-screen transition-all duration-300">
-    <header class="{{HEADER_CLASS}} text-white py-5 px-6 md:px-10 shadow-sm">
+    <header class="{{HEADER_CLASS}} text-white py-3 px-6 md:px-10 shadow-sm">
       {{HEADER_CONTENT}}
     </header>
     
@@ -129,7 +129,7 @@
     </div>
     
     <section class="max-w-none w-full mx-auto px-4 sm:px-6 pb-12">
-      <div class="{{CONTAINER_CLASS}} w-full p-3 sm:p-4">
+      <div class="{{CONTAINER_CLASS}} w-full px-3 pt-1 pb-3 sm:px-4 sm:pt-1 sm:pb-4">
         <div id="sitesGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4 sm:gap-6">
           {{SITES_GRID}}
         </div>
