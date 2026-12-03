@@ -18,7 +18,7 @@ const ALLOWED_LOGIN_DURATIONS = new Set([1, 7, 30, 60, 90]);
 function renderLoginPage(message = '', env = {}) {
   const hasError = Boolean(message);
   const safeMessage = hasError ? escapeHTML(message) : '';
-  const siteName = escapeHTML(env.SITE_NAME || '灰色轨迹');
+  const siteName = 'MyNav';
   const { siteKey, isConfigured, isComplete } = getTurnstileConfig(env);
   const shouldRenderTurnstile = isConfigured && siteKey;
   const turnstileScript = shouldRenderTurnstile
