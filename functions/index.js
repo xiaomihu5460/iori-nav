@@ -256,7 +256,8 @@ export async function onRequest(context) {
   const getDesktopGridClass = (cols) => {
     if (cols === '5') return 'md:grid-cols-3 lg:grid-cols-5';
     if (cols === '6') return 'md:grid-cols-3 lg:grid-cols-5 min-[1200px]:grid-cols-6';
-    if (cols === '7' || cols === '10') return 'desktop-grid-10';
+    if (cols === '7') return 'desktop-grid-7';
+    if (cols === '10') return 'desktop-grid-10';
     return 'md:grid-cols-3 lg:grid-cols-4';
   };
   const getCardStyleGridClass = (style, prefix) => {
@@ -285,7 +286,7 @@ export async function onRequest(context) {
   const hitokotoStyle = getStyleStr(S.home_hitokoto_size, S.home_hitokoto_color, S.home_hitokoto_font);
   const hitokotoContent = S.home_hide_hitokoto ? '' : '疏影横斜水清浅,暗香浮动月黄昏。';
   const shouldRenderStatsRow = !S.home_hide_stats || !S.home_hide_hitokoto;
-  const statsRowPyClass = shouldRenderStatsRow ? 'my-2' : 'hidden';
+  const statsRowPyClass = shouldRenderStatsRow ? 'my-1' : 'hidden';
   const statsRowHiddenClass = shouldRenderStatsRow ? '' : 'hidden';
 
   // === 13. 搜索引擎选项 ===
@@ -348,8 +349,8 @@ export async function onRequest(context) {
     <div class="max-w-5xl mx-auto text-center relative z-10 ${themeClass}">
       ${categoryPosition === 'top' ? `<div class="category-nav-top-wrap">${horizontalCategoryNavHtml}</div>` : ''}
       <div class="home-title-block max-w-4xl mx-auto mb-4">${horizontalTitleHtml}${horizontalSubtitleHtml}</div>
-      ${categoryPosition === 'above_search' ? `<div class="mb-8">${horizontalCategoryNavHtml}</div>` : ''}
-      <div class="home-search-shell relative max-w-xl mx-auto ${categoryPosition === 'below_search' ? 'mb-2' : ''}">
+      ${categoryPosition === 'above_search' ? `<div class="mb-4">${horizontalCategoryNavHtml}</div>` : ''}
+      <div class="home-search-shell relative max-w-xl mx-auto ${categoryPosition === 'below_search' ? 'mb-1' : ''}">
         ${searchEngineOptions}
         <div class="home-search-field relative">
           <input id="headerSearchInput" type="search" placeholder="搜索书签..." class="search-input-target w-full pl-12 pr-4 py-3.5 rounded-2xl transition-all shadow-lg outline-none focus:outline-none focus:ring-2 ${searchInputClass}" autocomplete="new-password" autocapitalize="none" autocorrect="off" spellcheck="false" inputmode="search" enterkeyhint="search" aria-label="搜索书签" data-lpignore="true" data-1p-ignore="true" data-bwignore="true" data-form-type="other">
