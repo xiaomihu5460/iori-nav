@@ -192,7 +192,7 @@ export function normalizeSettingValueForStorage(key, value) {
         return { ok: true, value: safeUrl };
     }
 
-    if (key === 'layout_grid_cols' && !['4', '5', '6', '7'].includes(text)) {
+    if (key === 'layout_grid_cols' && !['4', '5', '6', '7', '10'].includes(text)) {
         return { ok: false, message: 'Invalid layout_grid_cols' };
     }
 
