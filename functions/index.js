@@ -256,7 +256,7 @@ export async function onRequest(context) {
   const getDesktopGridClass = (cols) => {
     if (cols === '5') return 'md:grid-cols-3 lg:grid-cols-5';
     if (cols === '6') return 'md:grid-cols-3 lg:grid-cols-5 min-[1200px]:grid-cols-6';
-    if (cols === '7') return 'md:grid-cols-3 lg:grid-cols-5 xl:grid-cols-7';
+    if (cols === '7' || cols === '10') return 'desktop-grid-10';
     return 'md:grid-cols-3 lg:grid-cols-4';
   };
   const getCardStyleGridClass = (style, prefix) => {
@@ -285,7 +285,7 @@ export async function onRequest(context) {
   const hitokotoStyle = getStyleStr(S.home_hitokoto_size, S.home_hitokoto_color, S.home_hitokoto_font);
   const hitokotoContent = S.home_hide_hitokoto ? '' : '疏影横斜水清浅,暗香浮动月黄昏。';
   const shouldRenderStatsRow = !S.home_hide_stats || !S.home_hide_hitokoto;
-  const statsRowPyClass = shouldRenderStatsRow ? 'my-8' : 'hidden';
+  const statsRowPyClass = shouldRenderStatsRow ? 'my-4' : 'hidden';
   const statsRowHiddenClass = shouldRenderStatsRow ? '' : 'hidden';
 
   // === 13. 搜索引擎选项 ===
@@ -301,7 +301,7 @@ export async function onRequest(context) {
   const safeSiteName = escapeHTML(siteName);
   const safeSiteDesc = escapeHTML(siteDescription);
   const horizontalTitleHtml = S.layout_hide_title ? '' : `<h1 class="text-3xl md:text-4xl font-bold tracking-tight mb-3 ${titleColorClass}" ${titleStyle}>${safeSiteName}</h1>`;
-  const horizontalSubtitleHtml = S.layout_hide_subtitle ? '' : `<p class="${subTextColorClass} opacity-90 text-sm md:text-base" ${subtitleStyle}>${safeSiteDesc}</p>`;
+  const horizontalSubtitleHtml = '';
   // S.home_category_position 已由 parseSettings 归一化过（含 above_description → top 的遗留映射，
   // 以及缺失值按 layout_menu_layout 回填），这里直接使用，不再维护第二份同样的规则。
   const categoryPosition = S.home_category_position;
@@ -402,7 +402,7 @@ export async function onRequest(context) {
   const footerClass = isCustomWallpaper
     ? 'bg-transparent py-8 px-6 mt-12 border-none shadow-none'
     : 'bg-white py-8 px-6 mt-12 border-t border-primary-100 dark:bg-gray-900 dark:border-gray-800';
-  const hitokotoClass = (isCustomWallpaper ? 'text-black dark:text-gray-200' : 'text-gray-500 dark:text-gray-400') + ' ml-auto';
+  const hitokotoClass = (isCustomWallpaper ? 'text-black dark:text-gray-200' : 'text-gray-500 dark:text-gray-400') + ' ml-auto !hidden';
 
   // === 16. 模板注入 ===
   let html = templateHtml;
@@ -577,7 +577,7 @@ export async function onRequest(context) {
     'HEADING_ACTIVE': headingActiveAttr,
     'STATS_VISIBLE': S.home_hide_stats ? 'hidden' : '',
     'STATS_STYLE': statsStyle,
-    'HITOKOTO_VISIBLE': S.home_hide_hitokoto ? 'hidden' : '',
+    'HITOKOTO_VISIBLE': '!hidden',
     'STATS_ROW_PY_CLASS': statsRowPyClass,
     'STATS_ROW_HIDDEN': statsRowHiddenClass,
     'HITOKOTO_CONTENT': hitokotoContent,

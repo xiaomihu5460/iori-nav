@@ -2124,3 +2124,11 @@ header::after {
   -webkit-backdrop-filter: blur(6px) !important;
 }
 
+
+
+/* MyNav：宽屏首页使用十列卡片，并充分利用页面宽度 */
+@media (min-width: 1440px) {
+  #sitesGrid.desktop-grid-10 {
+    grid-template-columns: repeat(10, minmax(0, 1fr)) !important;
+  }
+}
