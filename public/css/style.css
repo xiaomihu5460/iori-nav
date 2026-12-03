@@ -2126,17 +2126,12 @@ header::after {
 
 
 
-/* MyNav：桌面列数严格遵循后台选择，并随屏幕宽度响应 */
+/* MyNav：7 列设置在桌面端始终显示 7 列；10 列仅在宽屏启用 */
 @media (min-width: 768px) {
-  #sitesGrid.desktop-grid-7,
-  #sitesGrid.desktop-grid-10 { grid-template-columns: repeat(3, minmax(0, 1fr)) !important; }
-}
-@media (min-width: 1024px) {
-  #sitesGrid.desktop-grid-7,
+  #sitesGrid.desktop-grid-7 { grid-template-columns: repeat(7, minmax(0, 1fr)) !important; }
   #sitesGrid.desktop-grid-10 { grid-template-columns: repeat(5, minmax(0, 1fr)) !important; }
 }
-@media (min-width: 1280px) {
-  #sitesGrid.desktop-grid-7 { grid-template-columns: repeat(7, minmax(0, 1fr)) !important; }
+@media (min-width: 1024px) {
   #sitesGrid.desktop-grid-10 { grid-template-columns: repeat(7, minmax(0, 1fr)) !important; }
 }
 @media (min-width: 1440px) {
