@@ -582,7 +582,7 @@ export async function onRequest(context) {
     'SIDEBAR_TOGGLE_CLASS': sidebarToggleClass,
   };
   html = html.replace(/\{\{(\w+)\}\}/g, (_, key) => replacements[key] ?? '');
-  html = html.replace('grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4 sm:gap-6', gridClass);
+  html = html.replace('grid gap-3 justify-items-center', gridClass);
 
   // 压缩标签间空白，减小 HTML 体积（项目无 <pre>/<textarea>，安全）
   html = html.replace(/>\s+</g, '><');
