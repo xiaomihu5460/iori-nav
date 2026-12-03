@@ -2126,9 +2126,16 @@ header::after {
 
 
 
-/* MyNav：宽屏首页使用十列卡片，并充分利用页面宽度 */
+/* MyNav：桌面卡片随屏幕宽度渐进展开，宽屏最多十列 */
+@media (min-width: 768px) {
+  #sitesGrid.desktop-grid-10 { grid-template-columns: repeat(3, minmax(0, 1fr)) !important; }
+}
+@media (min-width: 1024px) {
+  #sitesGrid.desktop-grid-10 { grid-template-columns: repeat(5, minmax(0, 1fr)) !important; }
+}
+@media (min-width: 1280px) {
+  #sitesGrid.desktop-grid-10 { grid-template-columns: repeat(7, minmax(0, 1fr)) !important; }
+}
 @media (min-width: 1440px) {
-  #sitesGrid.desktop-grid-10 {
-    grid-template-columns: repeat(10, minmax(0, 1fr)) !important;
-  }
+  #sitesGrid.desktop-grid-10 { grid-template-columns: repeat(10, minmax(0, 1fr)) !important; }
 }
